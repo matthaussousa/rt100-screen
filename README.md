@@ -49,6 +49,44 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 The CPU temperature on Apple Silicon comes from [macmon](https://github.com/vladkens/macmon)
 (`brew install macmon`). The keyboard shows it in its TEMP field, which is really its weather slot.
 
+### Run the daemon in the background (macOS)
+
+A LaunchAgent starts the daemon at login and restarts it if it stops (for example when the
+keyboard is unplugged). Save this as `~/Library/LaunchAgents/com.rt100-screen.daemon.plist`,
+replacing `/path/to/rt100-screen` with this folder:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.rt100-screen.daemon</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/path/to/rt100-screen/.venv/bin/python</string><string>-u</string>
+    <string>/path/to/rt100-screen/rt100.py</string><string>daemon</string><string>--interval</string><string>15</string>
+  </array>
+  <key>WorkingDirectory</key><string>/path/to/rt100-screen</string>
+  <key>EnvironmentVariables</key>
+  <dict><key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string></dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>30</integer>
+  <key>StandardOutPath</key><string>/tmp/rt100-daemon.log</string>
+  <key>StandardErrorPath</key><string>/tmp/rt100-daemon.log</string>
+</dict>
+</plist>
+```
+
+```sh
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.rt100-screen.daemon.plist  # start (and at every login)
+launchctl bootout gui/$(id -u)/com.rt100-screen.daemon                                 # stop, e.g. before flashing
+launchctl print gui/$(id -u)/com.rt100-screen.daemon | grep state                      # status; errors go to /tmp/rt100-daemon.log
+```
+
+`PATH` includes Homebrew so the daemon finds `macmon`. Stop the daemon before you flash firmware
+or open the EPOMAKER Driver: only one program can use the keyboard at a time.
+
 ## Custom screen firmware
 
 ```sh
