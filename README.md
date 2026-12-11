@@ -141,6 +141,20 @@ Other tools:
 
 The tests need no keyboard. The ones that use the stock firmware are skipped until you run `fetch`.
 
+## Contributing
+
+Contributions from anyone are welcome: no permission needed, any experience level.
+
+- **Layouts:** share your `POSITIONS` table and a preview PNG.
+- **Other keyboards:** support for other Epomaker screens (or other RT100 firmware versions), or
+  testing on Linux and Windows.
+- **Firmware:** new elements, fonts or widgets; RE notes about the screen or keyboard chip.
+- **Bugs and ideas:** open an issue, even if you don't have a fix.
+
+Fork, make your change, run `python -m pytest -q`, and open a pull request. If your change touches the
+firmware, include a `tools/preview_screen.py` render and say whether you tested it on a real keyboard.
+Please don't commit Epomaker firmware files (`*.bin`, `*.zip`); `.gitignore` already blocks them.
+
 ## Credits
 [strodgers/epomaker-controller](https://github.com/strodgers/epomaker-controller) (MIT) was the
 starting reference for the image protocol. Everything else was worked out from the official
