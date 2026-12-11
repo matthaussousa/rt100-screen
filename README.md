@@ -151,7 +151,9 @@ Contributions from anyone are welcome: no permission needed, any experience leve
 - **Firmware:** new elements, fonts or widgets; RE notes about the screen or keyboard chip.
 - **Bugs and ideas:** open an issue, even if you don't have a fix.
 
-Fork, make your change, run `python -m pytest -q`, and open a pull request. If your change touches the
+Fork, make your change, run `python -m pytest -q`, and open a pull request. Every pull request is
+reviewed, and is merged only after the maintainer ([@matthaussousa](https://github.com/matthaussousa))
+approves it. If your change touches the
 firmware, include a `tools/preview_screen.py` render and say whether you tested it on a real keyboard.
 Please don't commit Epomaker firmware files (`*.bin`, `*.zip`); `.gitignore` already blocks them.
 
