@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# Epomaker's firmware is not ours to redistribute: get it with `python rt100_flash.py fetch`
+firmware-official/
+firmware-custom/
+*.bin
+*.zip
